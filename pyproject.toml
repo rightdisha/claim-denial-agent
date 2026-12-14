@@ -1,0 +1,13 @@
+[project]
+name = "claim-denial-agent"
+version = "0.1.0"
+description = "AI agent that analyzes healthcare claim denials and drafts appeals with human review"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
