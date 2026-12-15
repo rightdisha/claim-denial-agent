@@ -1,0 +1,87 @@
+{
+  "case_id": "case_009",
+  "payer": "medicare",
+  "input": {
+    "claim": {
+      "claim_id": "CLM-000009",
+      "payer": "medicare",
+      "patient": {
+        "member_id": "SYN-238739",
+        "birth_year": 1958,
+        "sex": "M"
+      },
+      "billing_provider_npi": "9376311656",
+      "rendering_provider_npi": "9670106513",
+      "place_of_service": "11",
+      "service_date": "2025-04-20",
+      "submission_date": "2025-06-14",
+      "diagnosis_codes": [
+        "I10"
+      ],
+      "prior_auth_number": null,
+      "lines": [
+        {
+          "line": 1,
+          "procedure_code": "93000",
+          "description": "Electrocardiogram, complete",
+          "units": 1,
+          "charge": 45.0
+        }
+      ],
+      "total_charge": 45.0
+    },
+    "remittance": {
+      "claim_id": "CLM-000009",
+      "payer": "medicare",
+      "status": "denied",
+      "remittance_date": "2025-07-12",
+      "billed_amount": 45.0,
+      "paid_amount": 0.0,
+      "adjustments": [
+        {
+          "group_code": "CO",
+          "carc": "18",
+          "amount": 45.0
+        }
+      ],
+      "remark_codes": []
+    },
+    "claim_history": [
+      {
+        "claim_id": "CLM-9000009",
+        "payer": "medicare",
+        "patient": {
+          "member_id": "SYN-238739",
+          "birth_year": 1958,
+          "sex": "M"
+        },
+        "billing_provider_npi": "9376311656",
+        "rendering_provider_npi": "9670106513",
+        "place_of_service": "11",
+        "service_date": "2025-04-20",
+        "submission_date": "2025-05-29",
+        "diagnosis_codes": [
+          "I10"
+        ],
+        "prior_auth_number": null,
+        "lines": [
+          {
+            "line": 1,
+            "procedure_code": "93000",
+            "description": "Electrocardiogram, complete",
+            "units": 1,
+            "charge": 45.0
+          }
+        ],
+        "total_charge": 45.0,
+        "status": "paid"
+      }
+    ]
+  },
+  "expected": {
+    "root_cause": "duplicate_claim",
+    "carc": "18",
+    "broken_field": "claim_id",
+    "note": "Same patient, date of service and procedure as already-paid claim CLM-9000009."
+  }
+}

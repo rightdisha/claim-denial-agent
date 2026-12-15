@@ -1,0 +1,59 @@
+{
+  "case_id": "case_005",
+  "payer": "medicare",
+  "input": {
+    "claim": {
+      "claim_id": "CLM-000005",
+      "payer": "medicare",
+      "patient": {
+        "member_id": "SYN-711878",
+        "birth_year": 1947,
+        "sex": "M"
+      },
+      "billing_provider_npi": "9328710122",
+      "rendering_provider_npi": null,
+      "place_of_service": "22",
+      "service_date": "2025-10-27",
+      "submission_date": "2025-11-28",
+      "diagnosis_codes": [
+        "M47.812"
+      ],
+      "prior_auth_number": "PA-25374874",
+      "lines": [
+        {
+          "line": 1,
+          "procedure_code": "64490",
+          "description": "Facet joint injection, cervical/thoracic, first level",
+          "units": 1,
+          "charge": 1250.0
+        }
+      ],
+      "total_charge": 1250.0
+    },
+    "remittance": {
+      "claim_id": "CLM-000005",
+      "payer": "medicare",
+      "status": "denied",
+      "remittance_date": "2025-12-20",
+      "billed_amount": 1250.0,
+      "paid_amount": 0.0,
+      "adjustments": [
+        {
+          "group_code": "CO",
+          "carc": "16",
+          "amount": 1250.0
+        }
+      ],
+      "remark_codes": [
+        "N290"
+      ]
+    },
+    "claim_history": []
+  },
+  "expected": {
+    "root_cause": "missing_info",
+    "carc": "16",
+    "broken_field": "rendering_provider_npi",
+    "note": "Claim is missing the rendering provider NPI."
+  }
+}

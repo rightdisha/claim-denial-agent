@@ -1,0 +1,87 @@
+{
+  "case_id": "case_004",
+  "payer": "medicare",
+  "input": {
+    "claim": {
+      "claim_id": "CLM-000004",
+      "payer": "medicare",
+      "patient": {
+        "member_id": "SYN-383060",
+        "birth_year": 1955,
+        "sex": "F"
+      },
+      "billing_provider_npi": "9503056413",
+      "rendering_provider_npi": "9953767242",
+      "place_of_service": "11",
+      "service_date": "2025-08-25",
+      "submission_date": "2025-10-26",
+      "diagnosis_codes": [
+        "E11.9"
+      ],
+      "prior_auth_number": null,
+      "lines": [
+        {
+          "line": 1,
+          "procedure_code": "99214",
+          "description": "Office visit, established patient, moderate complexity",
+          "units": 1,
+          "charge": 165.0
+        }
+      ],
+      "total_charge": 165.0
+    },
+    "remittance": {
+      "claim_id": "CLM-000004",
+      "payer": "medicare",
+      "status": "denied",
+      "remittance_date": "2025-11-17",
+      "billed_amount": 165.0,
+      "paid_amount": 0.0,
+      "adjustments": [
+        {
+          "group_code": "CO",
+          "carc": "18",
+          "amount": 165.0
+        }
+      ],
+      "remark_codes": []
+    },
+    "claim_history": [
+      {
+        "claim_id": "CLM-9000004",
+        "payer": "medicare",
+        "patient": {
+          "member_id": "SYN-383060",
+          "birth_year": 1955,
+          "sex": "F"
+        },
+        "billing_provider_npi": "9503056413",
+        "rendering_provider_npi": "9953767242",
+        "place_of_service": "11",
+        "service_date": "2025-08-25",
+        "submission_date": "2025-09-23",
+        "diagnosis_codes": [
+          "E11.9"
+        ],
+        "prior_auth_number": null,
+        "lines": [
+          {
+            "line": 1,
+            "procedure_code": "99214",
+            "description": "Office visit, established patient, moderate complexity",
+            "units": 1,
+            "charge": 165.0
+          }
+        ],
+        "total_charge": 165.0,
+        "status": "paid"
+      }
+    ]
+  },
+  "expected": {
+    "root_cause": "duplicate_claim",
+    "carc": "18",
+    "broken_field": "claim_id",
+    "note": "Same patient, date of service and procedure as already-paid claim CLM-9000004."
+  }
+}

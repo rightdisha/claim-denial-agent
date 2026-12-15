@@ -1,0 +1,59 @@
+{
+  "case_id": "case_010",
+  "payer": "medicare",
+  "input": {
+    "claim": {
+      "claim_id": "CLM-000010",
+      "payer": "medicare",
+      "patient": {
+        "member_id": "SYN-392075",
+        "birth_year": 1949,
+        "sex": "F"
+      },
+      "billing_provider_npi": "9178108013",
+      "rendering_provider_npi": null,
+      "place_of_service": "11",
+      "service_date": "2025-08-05",
+      "submission_date": "2025-08-21",
+      "diagnosis_codes": [
+        "I10"
+      ],
+      "prior_auth_number": null,
+      "lines": [
+        {
+          "line": 1,
+          "procedure_code": "99214",
+          "description": "Office visit, established patient, moderate complexity",
+          "units": 1,
+          "charge": 165.0
+        }
+      ],
+      "total_charge": 165.0
+    },
+    "remittance": {
+      "claim_id": "CLM-000010",
+      "payer": "medicare",
+      "status": "denied",
+      "remittance_date": "2025-09-12",
+      "billed_amount": 165.0,
+      "paid_amount": 0.0,
+      "adjustments": [
+        {
+          "group_code": "CO",
+          "carc": "16",
+          "amount": 165.0
+        }
+      ],
+      "remark_codes": [
+        "N290"
+      ]
+    },
+    "claim_history": []
+  },
+  "expected": {
+    "root_cause": "missing_info",
+    "carc": "16",
+    "broken_field": "rendering_provider_npi",
+    "note": "Claim is missing the rendering provider NPI."
+  }
+}

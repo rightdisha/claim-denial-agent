@@ -1,0 +1,57 @@
+{
+  "case_id": "case_006",
+  "payer": "medicare",
+  "input": {
+    "claim": {
+      "claim_id": "CLM-000006",
+      "payer": "medicare",
+      "patient": {
+        "member_id": "SYN-407757",
+        "birth_year": 1948,
+        "sex": "F"
+      },
+      "billing_provider_npi": "9704828148",
+      "rendering_provider_npi": "9932528809",
+      "place_of_service": "22",
+      "service_date": "2025-06-24",
+      "submission_date": "2025-07-06",
+      "diagnosis_codes": [
+        "H02.831"
+      ],
+      "prior_auth_number": null,
+      "lines": [
+        {
+          "line": 1,
+          "procedure_code": "15823",
+          "description": "Blepharoplasty, upper eyelid, excessive skin",
+          "units": 1,
+          "charge": 2100.0
+        }
+      ],
+      "total_charge": 2100.0
+    },
+    "remittance": {
+      "claim_id": "CLM-000006",
+      "payer": "medicare",
+      "status": "denied",
+      "remittance_date": "2025-07-20",
+      "billed_amount": 2100.0,
+      "paid_amount": 0.0,
+      "adjustments": [
+        {
+          "group_code": "CO",
+          "carc": "197",
+          "amount": 2100.0
+        }
+      ],
+      "remark_codes": []
+    },
+    "claim_history": []
+  },
+  "expected": {
+    "root_cause": "missing_prior_auth",
+    "carc": "197",
+    "broken_field": "prior_auth_number",
+    "note": "Procedure 15823 needs prior authorization, but the claim carries no authorization number."
+  }
+}

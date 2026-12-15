@@ -74,6 +74,7 @@ docs/                     # design notes and decisions
 ## Roadmap
 
 - [x] Problem, architecture and eval plan
+- [x] Denial case builder + first 10 labeled cases
 - [ ] Synthetic denial dataset (50 cases)
 - [ ] Classifier + policy lookup
 - [ ] Appeal drafter + human review step
@@ -84,4 +85,3 @@ docs/                     # design notes and decisions
 
 **Disha Singh** — builds AI agents and voice AI for banking and healthcare clients.
 Portfolio: [rightdisha.github.io](https://rightdisha.github.io/)
-````

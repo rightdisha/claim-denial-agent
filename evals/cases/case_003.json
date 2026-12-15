@@ -1,0 +1,57 @@
+{
+  "case_id": "case_003",
+  "payer": "medicare",
+  "input": {
+    "claim": {
+      "claim_id": "CLM-000003",
+      "payer": "medicare",
+      "patient": {
+        "member_id": "SYN-479201",
+        "birth_year": 1953,
+        "sex": "F"
+      },
+      "billing_provider_npi": "9103413164",
+      "rendering_provider_npi": "9752553419",
+      "place_of_service": "22",
+      "service_date": "2025-11-18",
+      "submission_date": "2027-03-06",
+      "diagnosis_codes": [
+        "H02.831"
+      ],
+      "prior_auth_number": "PA-81691040",
+      "lines": [
+        {
+          "line": 1,
+          "procedure_code": "15823",
+          "description": "Blepharoplasty, upper eyelid, excessive skin",
+          "units": 1,
+          "charge": 2100.0
+        }
+      ],
+      "total_charge": 2100.0
+    },
+    "remittance": {
+      "claim_id": "CLM-000003",
+      "payer": "medicare",
+      "status": "denied",
+      "remittance_date": "2027-03-27",
+      "billed_amount": 2100.0,
+      "paid_amount": 0.0,
+      "adjustments": [
+        {
+          "group_code": "CO",
+          "carc": "29",
+          "amount": 2100.0
+        }
+      ],
+      "remark_codes": []
+    },
+    "claim_history": []
+  },
+  "expected": {
+    "root_cause": "timely_filing",
+    "carc": "29",
+    "broken_field": "submission_date",
+    "note": "Filed 473 days after the date of service; the limit is 365."
+  }
+}

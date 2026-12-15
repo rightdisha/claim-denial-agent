@@ -1,0 +1,13 @@
+{
+  "builder_version": "0.1.0",
+  "seed": 42,
+  "count": 10,
+  "by_root_cause": {
+    "missing_prior_auth": 2,
+    "not_medically_necessary": 2,
+    "timely_filing": 2,
+    "duplicate_claim": 2,
+    "missing_info": 2
+  },
+  "synthetic": true
+}

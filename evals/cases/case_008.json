@@ -1,0 +1,57 @@
+{
+  "case_id": "case_008",
+  "payer": "medicare",
+  "input": {
+    "claim": {
+      "claim_id": "CLM-000008",
+      "payer": "medicare",
+      "patient": {
+        "member_id": "SYN-642717",
+        "birth_year": 1949,
+        "sex": "F"
+      },
+      "billing_provider_npi": "9331509839",
+      "rendering_provider_npi": "9301031051",
+      "place_of_service": "11",
+      "service_date": "2025-07-11",
+      "submission_date": "2026-08-25",
+      "diagnosis_codes": [
+        "R07.9"
+      ],
+      "prior_auth_number": null,
+      "lines": [
+        {
+          "line": 1,
+          "procedure_code": "93000",
+          "description": "Electrocardiogram, complete",
+          "units": 1,
+          "charge": 45.0
+        }
+      ],
+      "total_charge": 45.0
+    },
+    "remittance": {
+      "claim_id": "CLM-000008",
+      "payer": "medicare",
+      "status": "denied",
+      "remittance_date": "2026-09-16",
+      "billed_amount": 45.0,
+      "paid_amount": 0.0,
+      "adjustments": [
+        {
+          "group_code": "CO",
+          "carc": "29",
+          "amount": 45.0
+        }
+      ],
+      "remark_codes": []
+    },
+    "claim_history": []
+  },
+  "expected": {
+    "root_cause": "timely_filing",
+    "carc": "29",
+    "broken_field": "submission_date",
+    "note": "Filed 410 days after the date of service; the limit is 365."
+  }
+}
