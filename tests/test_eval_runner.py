@@ -9,7 +9,9 @@ def test_baseline_scores_all_cases():
     cases = eval_runner.load_cases(CASES)
     result = eval_runner.run(cases, baseline.classify, "baseline")
     assert result["total"] == len(cases) > 0
-    assert result["accuracy"] == 1.0  # v0.1 cases map CARC 1:1 to root cause
+    assert result["by_difficulty"]["easy"] == 1.0  # easy: CARC maps 1:1 to root cause
+    if "hard" in result["by_difficulty"]:
+        assert result["by_difficulty"]["hard"] < 1.0  # hard: generic CARC 16 fools it
 
 
 def test_wrong_classifier_scores_zero():

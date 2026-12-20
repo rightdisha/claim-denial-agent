@@ -24,3 +24,10 @@ A running log of design choices and trade-offs.
 - **Why:** proves the harness works end to end, and gives every later classifier a number to beat. If an LLM can't beat a lookup table, it isn't worth the cost.
 - **Expected result:** 100% on builder v0.1 cases, because CARC maps 1:1 to root cause there. That's the reason for builder v0.2 (generic CARC 16, misleading CARCs, multi-line claims), where the baseline should drop.
 - **Design:** the classifier is a plain function `classify(case_input) -> root_cause`, so the baseline and an LLM agent plug into the same runner. It only gets `input`; `expected` stays with the runner.
+
+## 2026-12-20: Builder v0.2 adds hard cases (generic CARC 16)
+- **Decision:** add `hard` cases where the remittance carries only CARC 16 ("lacks information") and no RARC, whatever the real root cause. Each label now has `difficulty: easy | hard`.
+- **Why:** on v0.1 the CARC lookup baseline scores 100%, so the eval can't tell a good agent from a lookup table. Hard cases force the agent to read the claim (dates, prior auth, diagnosis vs procedure, history) to find the cause.
+- **Trade-off:** real payers usually send the specific code; this is a deliberate stress test, not a claim about payer behaviour.
+- **Reproducibility:** easy cases are built first with the same seed, so the original 10 cases don't change when hard cases are added.
+- **Next:** multi-line claims (one line denied, one paid) in a later builder version.

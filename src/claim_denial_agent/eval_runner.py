@@ -19,6 +19,10 @@ def load_cases(cases_dir: Path) -> list[dict]:
     return [json.loads(p.read_text()) for p in sorted(cases_dir.glob("case_*.json"))]
 
 
+def _accuracy(rows: list[dict]) -> float:
+    return round(sum(r["correct"] for r in rows) / len(rows), 3) if rows else 0.0
+
+
 def run(cases: list[dict], classify: Classifier, name: str) -> dict:
     rows = []
     for case in cases:
@@ -28,6 +32,7 @@ def run(cases: list[dict], classify: Classifier, name: str) -> dict:
             "case_id": case["case_id"],
             "expected": expected,
             "predicted": predicted,
+            "difficulty": case["expected"].get("difficulty", "easy"),
             "correct": predicted == expected,
         })
     correct = sum(r["correct"] for r in rows)
@@ -36,7 +41,9 @@ def run(cases: list[dict], classify: Classifier, name: str) -> dict:
         "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "total": len(rows),
         "correct": correct,
-        "accuracy": round(correct / len(rows), 3) if rows else 0.0,
+        "accuracy": _accuracy(rows),
+        "by_difficulty": {d: _accuracy([r for r in rows if r["difficulty"] == d])
+                          for d in sorted({r["difficulty"] for r in rows})},
         "cases": rows,
     }
 
@@ -54,7 +61,7 @@ def main() -> None:
     out_file = out_dir / f"{result['classifier']}_{stamp}.json"
     out_file.write_text(json.dumps(result, indent=2))
     print(f"{result['classifier']}: {result['correct']}/{result['total']} "
-          f"= {result['accuracy']:.1%} -> {out_file}")
+          f"= {result['accuracy']:.1%} {result['by_difficulty']} -> {out_file}")
 
 
 if __name__ == "__main__":

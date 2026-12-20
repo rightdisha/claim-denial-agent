@@ -14,7 +14,13 @@ Swapping in CMS SynPUF / Synthea claims later only means replacing
 ``make_clean_claim``; the breakers and the case format stay the same.
 
 Usage:
-    python -m claim_denial_agent.case_builder --n 10 --seed 42 --out evals/cases
+    python -m claim_denial_agent.case_builder --n 10 --hard 10 --seed 42 --out evals/cases
+
+Difficulty (v0.2):
+- easy: the remittance carries the specific CARC for the root cause.
+- hard: the remittance carries only the generic CARC 16 ("lacks information")
+  with no RARC, so the agent must inspect the claim to find the real cause.
+  A deliberate stress test: real payers usually send the specific code.
 """
 
 from __future__ import annotations
@@ -27,7 +33,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Callable
 
-BUILDER_VERSION = "0.1.0"
+BUILDER_VERSION = "0.2.0"
 PAYER = "medicare"
 
 # Medicare: a claim must be filed within 12 months of the date of service.
@@ -248,10 +254,15 @@ def make_remittance(rng: random.Random, claim: dict, codes: dict) -> dict:
     }
 
 
-def build_case(rng: random.Random, case_number: int, root_cause: str) -> dict:
+def build_case(rng: random.Random, case_number: int, root_cause: str,
+               hard: bool = False) -> dict:
     procedures, breaker = BREAKERS[root_cause]
     clean = make_clean_claim(rng, case_number, rng.choice(procedures))
     claim, history, codes, label = breaker(rng, clean)
+    if hard:
+        codes = {"carc": ["16"], "rarc": []}
+        label["carc"] = "16"
+    label["difficulty"] = "hard" if hard else "easy"
     return {
         "case_id": f"case_{case_number:03d}",
         "payer": PAYER,
@@ -264,10 +275,16 @@ def build_case(rng: random.Random, case_number: int, root_cause: str) -> dict:
     }
 
 
-def build_cases(n: int = 10, seed: int = 42) -> list[dict]:
-    """Build ``n`` cases, cycling through the root causes so they stay balanced."""
+def build_cases(n: int = 10, seed: int = 42, hard: int = 0) -> list[dict]:
+    """Build ``n`` easy then ``hard`` hard cases, cycling root causes in each group.
+
+    Easy cases come first, so adding hard cases never changes the easy ones.
+    """
     rng = random.Random(seed)
-    return [build_case(rng, i + 1, ROOT_CAUSES[i % len(ROOT_CAUSES)]) for i in range(n)]
+    easy = [build_case(rng, i + 1, ROOT_CAUSES[i % len(ROOT_CAUSES)]) for i in range(n)]
+    tough = [build_case(rng, n + i + 1, ROOT_CAUSES[i % len(ROOT_CAUSES)], hard=True)
+             for i in range(hard)]
+    return easy + tough
 
 
 def write_cases(cases: list[dict], out_dir: Path, seed: int) -> list[Path]:
@@ -283,6 +300,8 @@ def write_cases(cases: list[dict], out_dir: Path, seed: int) -> list[Path]:
         "count": len(cases),
         "by_root_cause": {rc: sum(c["expected"]["root_cause"] == rc for c in cases)
                           for rc in ROOT_CAUSES},
+        "by_difficulty": {d: sum(c["expected"]["difficulty"] == d for c in cases)
+                          for d in ("easy", "hard")},
         "synthetic": True,
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n",
@@ -292,12 +311,13 @@ def write_cases(cases: list[dict], out_dir: Path, seed: int) -> list[Path]:
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Build synthetic denial cases.")
-    parser.add_argument("--n", type=int, default=10, help="number of cases")
+    parser.add_argument("--n", type=int, default=10, help="number of easy cases")
+    parser.add_argument("--hard", type=int, default=0, help="number of hard cases")
     parser.add_argument("--seed", type=int, default=42, help="random seed")
     parser.add_argument("--out", type=Path, default=Path("evals/cases"))
     args = parser.parse_args(argv)
 
-    cases = build_cases(args.n, args.seed)
+    cases = build_cases(args.n, args.seed, args.hard)
     paths = write_cases(cases, args.out, args.seed)
     print(f"Wrote {len(paths)} cases to {args.out}")
 

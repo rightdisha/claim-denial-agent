@@ -40,7 +40,7 @@ def test_clean_claims_have_no_problems():
 
 
 def test_each_case_is_broken_in_exactly_the_labelled_way():
-    for case in build_cases(50, seed=7):
+    for case in build_cases(50, seed=7, hard=25):
         found = problems(case["input"]["claim"], case["input"]["claim_history"])
         assert found == {case["expected"]["root_cause"]}, case["case_id"]
 
@@ -72,3 +72,17 @@ def test_write_cases_round_trips(tmp_path):
     assert [json.loads(p.read_text()) for p in paths] == cases
     manifest = json.loads((tmp_path / "manifest.json").read_text())
     assert manifest["count"] == 5 and manifest["seed"] == 3
+
+
+def test_hard_cases_only_carry_generic_carc_16():
+    hard = [c for c in build_cases(10, hard=10) if c["expected"]["difficulty"] == "hard"]
+    assert len(hard) == 10
+    assert Counter(c["expected"]["root_cause"] for c in hard) == {rc: 2 for rc in ROOT_CAUSES}
+    for case in hard:
+        remit = case["input"]["remittance"]
+        assert [a["carc"] for a in remit["adjustments"]] == ["16"]
+        assert remit["remark_codes"] == []
+
+
+def test_adding_hard_cases_keeps_easy_cases_unchanged():
+    assert build_cases(10, hard=10)[:10] == build_cases(10)
