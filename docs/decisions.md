@@ -18,3 +18,9 @@ A running log of design choices and trade-offs.
 - **No names anywhere;** member IDs start with `SYN-`, NPIs start with `9` so they can't match real ones.
 
 **Known limitation:** In v0.1 the CARC on the remittance maps one-to-one to the root cause, so classifying the root cause is easy. That is deliberate for the first end-to-end run. The harder and more realistic part is the explanation, the policy lookup and the appeal. Next version of the builder should add harder cases: a generic CARC (e.g. 16) where the agent has to find *which* field is wrong, a misleading CARC, and claims with more than one line.
+
+## 2026-12-20: Eval runner with a CARC-lookup baseline
+- **Decision:** build the eval runner before any LLM, starting with a rule-based baseline (CARC → root cause).
+- **Why:** proves the harness works end to end, and gives every later classifier a number to beat. If an LLM can't beat a lookup table, it isn't worth the cost.
+- **Expected result:** 100% on builder v0.1 cases, because CARC maps 1:1 to root cause there. That's the reason for builder v0.2 (generic CARC 16, misleading CARCs, multi-line claims), where the baseline should drop.
+- **Design:** the classifier is a plain function `classify(case_input) -> root_cause`, so the baseline and an LLM agent plug into the same runner. It only gets `input`; `expected` stays with the runner.
