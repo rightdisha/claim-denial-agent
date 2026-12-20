@@ -1,0 +1,58 @@
+{
+  "case_id": "case_017",
+  "payer": "medicare",
+  "input": {
+    "claim": {
+      "claim_id": "CLM-000017",
+      "payer": "medicare",
+      "patient": {
+        "member_id": "SYN-634150",
+        "birth_year": 1947,
+        "sex": "M"
+      },
+      "billing_provider_npi": "9014294019",
+      "rendering_provider_npi": "9655698169",
+      "place_of_service": "11",
+      "service_date": "2025-06-29",
+      "submission_date": "2025-08-14",
+      "diagnosis_codes": [
+        "Z00.00"
+      ],
+      "prior_auth_number": null,
+      "lines": [
+        {
+          "line": 1,
+          "procedure_code": "93000",
+          "description": "Electrocardiogram, complete",
+          "units": 1,
+          "charge": 45.0
+        }
+      ],
+      "total_charge": 45.0
+    },
+    "remittance": {
+      "claim_id": "CLM-000017",
+      "payer": "medicare",
+      "status": "denied",
+      "remittance_date": "2025-09-05",
+      "billed_amount": 45.0,
+      "paid_amount": 0.0,
+      "adjustments": [
+        {
+          "group_code": "CO",
+          "carc": "16",
+          "amount": 45.0
+        }
+      ],
+      "remark_codes": []
+    },
+    "claim_history": []
+  },
+  "expected": {
+    "root_cause": "not_medically_necessary",
+    "carc": "16",
+    "broken_field": "diagnosis_codes",
+    "note": "Diagnosis Z00.00 does not support procedure 93000 under coverage policy.",
+    "difficulty": "hard"
+  }
+}

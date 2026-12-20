@@ -52,6 +52,7 @@
     "root_cause": "timely_filing",
     "carc": "29",
     "broken_field": "submission_date",
-    "note": "Filed 410 days after the date of service; the limit is 365."
+    "note": "Filed 410 days after the date of service; the limit is 365.",
+    "difficulty": "easy"
   }
 }

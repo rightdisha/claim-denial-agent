@@ -52,6 +52,7 @@
     "root_cause": "missing_prior_auth",
     "carc": "197",
     "broken_field": "prior_auth_number",
-    "note": "Procedure 15823 needs prior authorization, but the claim carries no authorization number."
+    "note": "Procedure 15823 needs prior authorization, but the claim carries no authorization number.",
+    "difficulty": "easy"
   }
 }

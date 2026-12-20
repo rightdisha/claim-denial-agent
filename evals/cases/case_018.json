@@ -1,0 +1,58 @@
+{
+  "case_id": "case_018",
+  "payer": "medicare",
+  "input": {
+    "claim": {
+      "claim_id": "CLM-000018",
+      "payer": "medicare",
+      "patient": {
+        "member_id": "SYN-645175",
+        "birth_year": 1952,
+        "sex": "F"
+      },
+      "billing_provider_npi": "9561595148",
+      "rendering_provider_npi": "9465648236",
+      "place_of_service": "11",
+      "service_date": "2025-08-12",
+      "submission_date": "2026-11-21",
+      "diagnosis_codes": [
+        "M54.50"
+      ],
+      "prior_auth_number": null,
+      "lines": [
+        {
+          "line": 1,
+          "procedure_code": "99213",
+          "description": "Office visit, established patient, low complexity",
+          "units": 1,
+          "charge": 110.0
+        }
+      ],
+      "total_charge": 110.0
+    },
+    "remittance": {
+      "claim_id": "CLM-000018",
+      "payer": "medicare",
+      "status": "denied",
+      "remittance_date": "2026-12-10",
+      "billed_amount": 110.0,
+      "paid_amount": 0.0,
+      "adjustments": [
+        {
+          "group_code": "CO",
+          "carc": "16",
+          "amount": 110.0
+        }
+      ],
+      "remark_codes": []
+    },
+    "claim_history": []
+  },
+  "expected": {
+    "root_cause": "timely_filing",
+    "carc": "16",
+    "broken_field": "submission_date",
+    "note": "Filed 466 days after the date of service; the limit is 365.",
+    "difficulty": "hard"
+  }
+}

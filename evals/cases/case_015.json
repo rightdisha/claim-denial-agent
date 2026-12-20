@@ -1,0 +1,58 @@
+{
+  "case_id": "case_015",
+  "payer": "medicare",
+  "input": {
+    "claim": {
+      "claim_id": "CLM-000015",
+      "payer": "medicare",
+      "patient": {
+        "member_id": "SYN-110139",
+        "birth_year": 1938,
+        "sex": "F"
+      },
+      "billing_provider_npi": "9280598262",
+      "rendering_provider_npi": null,
+      "place_of_service": "22",
+      "service_date": "2025-08-07",
+      "submission_date": "2025-09-16",
+      "diagnosis_codes": [
+        "G43.709"
+      ],
+      "prior_auth_number": "PA-93303777",
+      "lines": [
+        {
+          "line": 1,
+          "procedure_code": "64615",
+          "description": "Chemodenervation for chronic migraine",
+          "units": 1,
+          "charge": 980.0
+        }
+      ],
+      "total_charge": 980.0
+    },
+    "remittance": {
+      "claim_id": "CLM-000015",
+      "payer": "medicare",
+      "status": "denied",
+      "remittance_date": "2025-10-07",
+      "billed_amount": 980.0,
+      "paid_amount": 0.0,
+      "adjustments": [
+        {
+          "group_code": "CO",
+          "carc": "16",
+          "amount": 980.0
+        }
+      ],
+      "remark_codes": []
+    },
+    "claim_history": []
+  },
+  "expected": {
+    "root_cause": "missing_info",
+    "carc": "16",
+    "broken_field": "rendering_provider_npi",
+    "note": "Claim is missing the rendering provider NPI.",
+    "difficulty": "hard"
+  }
+}

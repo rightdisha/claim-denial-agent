@@ -54,6 +54,7 @@
     "root_cause": "missing_info",
     "carc": "16",
     "broken_field": "rendering_provider_npi",
-    "note": "Claim is missing the rendering provider NPI."
+    "note": "Claim is missing the rendering provider NPI.",
+    "difficulty": "easy"
   }
 }

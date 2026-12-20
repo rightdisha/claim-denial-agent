@@ -1,0 +1,58 @@
+{
+  "case_id": "case_012",
+  "payer": "medicare",
+  "input": {
+    "claim": {
+      "claim_id": "CLM-000012",
+      "payer": "medicare",
+      "patient": {
+        "member_id": "SYN-225710",
+        "birth_year": 1953,
+        "sex": "F"
+      },
+      "billing_provider_npi": "9990916998",
+      "rendering_provider_npi": "9543534624",
+      "place_of_service": "11",
+      "service_date": "2025-05-01",
+      "submission_date": "2025-05-31",
+      "diagnosis_codes": [
+        "Z00.00"
+      ],
+      "prior_auth_number": null,
+      "lines": [
+        {
+          "line": 1,
+          "procedure_code": "82306",
+          "description": "Vitamin D, 25-hydroxy, lab test",
+          "units": 1,
+          "charge": 58.0
+        }
+      ],
+      "total_charge": 58.0
+    },
+    "remittance": {
+      "claim_id": "CLM-000012",
+      "payer": "medicare",
+      "status": "denied",
+      "remittance_date": "2025-06-24",
+      "billed_amount": 58.0,
+      "paid_amount": 0.0,
+      "adjustments": [
+        {
+          "group_code": "CO",
+          "carc": "16",
+          "amount": 58.0
+        }
+      ],
+      "remark_codes": []
+    },
+    "claim_history": []
+  },
+  "expected": {
+    "root_cause": "not_medically_necessary",
+    "carc": "16",
+    "broken_field": "diagnosis_codes",
+    "note": "Diagnosis Z00.00 does not support procedure 82306 under coverage policy.",
+    "difficulty": "hard"
+  }
+}

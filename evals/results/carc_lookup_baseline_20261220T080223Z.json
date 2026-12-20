@@ -1,0 +1,153 @@
+{
+  "classifier": "carc_lookup_baseline",
+  "run_at": "2026-12-20T08:02:23+00:00",
+  "total": 20,
+  "correct": 12,
+  "accuracy": 0.6,
+  "by_difficulty": {
+    "easy": 1.0,
+    "hard": 0.2
+  },
+  "cases": [
+    {
+      "case_id": "case_001",
+      "expected": "missing_prior_auth",
+      "predicted": "missing_prior_auth",
+      "difficulty": "easy",
+      "correct": true
+    },
+    {
+      "case_id": "case_002",
+      "expected": "not_medically_necessary",
+      "predicted": "not_medically_necessary",
+      "difficulty": "easy",
+      "correct": true
+    },
+    {
+      "case_id": "case_003",
+      "expected": "timely_filing",
+      "predicted": "timely_filing",
+      "difficulty": "easy",
+      "correct": true
+    },
+    {
+      "case_id": "case_004",
+      "expected": "duplicate_claim",
+      "predicted": "duplicate_claim",
+      "difficulty": "easy",
+      "correct": true
+    },
+    {
+      "case_id": "case_005",
+      "expected": "missing_info",
+      "predicted": "missing_info",
+      "difficulty": "easy",
+      "correct": true
+    },
+    {
+      "case_id": "case_006",
+      "expected": "missing_prior_auth",
+      "predicted": "missing_prior_auth",
+      "difficulty": "easy",
+      "correct": true
+    },
+    {
+      "case_id": "case_007",
+      "expected": "not_medically_necessary",
+      "predicted": "not_medically_necessary",
+      "difficulty": "easy",
+      "correct": true
+    },
+    {
+      "case_id": "case_008",
+      "expected": "timely_filing",
+      "predicted": "timely_filing",
+      "difficulty": "easy",
+      "correct": true
+    },
+    {
+      "case_id": "case_009",
+      "expected": "duplicate_claim",
+      "predicted": "duplicate_claim",
+      "difficulty": "easy",
+      "correct": true
+    },
+    {
+      "case_id": "case_010",
+      "expected": "missing_info",
+      "predicted": "missing_info",
+      "difficulty": "easy",
+      "correct": true
+    },
+    {
+      "case_id": "case_011",
+      "expected": "missing_prior_auth",
+      "predicted": "missing_info",
+      "difficulty": "hard",
+      "correct": false
+    },
+    {
+      "case_id": "case_012",
+      "expected": "not_medically_necessary",
+      "predicted": "missing_info",
+      "difficulty": "hard",
+      "correct": false
+    },
+    {
+      "case_id": "case_013",
+      "expected": "timely_filing",
+      "predicted": "missing_info",
+      "difficulty": "hard",
+      "correct": false
+    },
+    {
+      "case_id": "case_014",
+      "expected": "duplicate_claim",
+      "predicted": "missing_info",
+      "difficulty": "hard",
+      "correct": false
+    },
+    {
+      "case_id": "case_015",
+      "expected": "missing_info",
+      "predicted": "missing_info",
+      "difficulty": "hard",
+      "correct": true
+    },
+    {
+      "case_id": "case_016",
+      "expected": "missing_prior_auth",
+      "predicted": "missing_info",
+      "difficulty": "hard",
+      "correct": false
+    },
+    {
+      "case_id": "case_017",
+      "expected": "not_medically_necessary",
+      "predicted": "missing_info",
+      "difficulty": "hard",
+      "correct": false
+    },
+    {
+      "case_id": "case_018",
+      "expected": "timely_filing",
+      "predicted": "missing_info",
+      "difficulty": "hard",
+      "correct": false
+    },
+    {
+      "case_id": "case_019",
+      "expected": "duplicate_claim",
+      "predicted": "missing_info",
+      "difficulty": "hard",
+      "correct": false
+    },
+    {
+      "case_id": "case_020",
+      "expected": "missing_info",
+      "predicted": "missing_info",
+      "difficulty": "hard",
+      "correct": true
+    }
+  ]
+}

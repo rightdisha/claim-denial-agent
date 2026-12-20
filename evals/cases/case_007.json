@@ -52,6 +52,7 @@
     "root_cause": "not_medically_necessary",
     "carc": "50",
     "broken_field": "diagnosis_codes",
-    "note": "Diagnosis Z00.00 does not support procedure 82306 under coverage policy."
+    "note": "Diagnosis Z00.00 does not support procedure 82306 under coverage policy.",
+    "difficulty": "easy"
   }
 }

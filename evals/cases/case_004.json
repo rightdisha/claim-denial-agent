@@ -82,6 +82,7 @@
     "root_cause": "duplicate_claim",
     "carc": "18",
     "broken_field": "claim_id",
-    "note": "Same patient, date of service and procedure as already-paid claim CLM-9000004."
+    "note": "Same patient, date of service and procedure as already-paid claim CLM-9000004.",
+    "difficulty": "easy"
   }
 }

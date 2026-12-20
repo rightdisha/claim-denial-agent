@@ -1,0 +1,88 @@
+{
+  "case_id": "case_014",
+  "payer": "medicare",
+  "input": {
+    "claim": {
+      "claim_id": "CLM-000014",
+      "payer": "medicare",
+      "patient": {
+        "member_id": "SYN-878480",
+        "birth_year": 1952,
+        "sex": "F"
+      },
+      "billing_provider_npi": "9449353487",
+      "rendering_provider_npi": "9401640052",
+      "place_of_service": "11",
+      "service_date": "2025-03-01",
+      "submission_date": "2025-03-27",
+      "diagnosis_codes": [
+        "M81.0"
+      ],
+      "prior_auth_number": null,
+      "lines": [
+        {
+          "line": 1,
+          "procedure_code": "82306",
+          "description": "Vitamin D, 25-hydroxy, lab test",
+          "units": 1,
+          "charge": 58.0
+        }
+      ],
+      "total_charge": 58.0
+    },
+    "remittance": {
+      "claim_id": "CLM-000014",
+      "payer": "medicare",
+      "status": "denied",
+      "remittance_date": "2025-04-24",
+      "billed_amount": 58.0,
+      "paid_amount": 0.0,
+      "adjustments": [
+        {
+          "group_code": "CO",
+          "carc": "16",
+          "amount": 58.0
+        }
+      ],
+      "remark_codes": []
+    },
+    "claim_history": [
+      {
+        "claim_id": "CLM-9000014",
+        "payer": "medicare",
+        "patient": {
+          "member_id": "SYN-878480",
+          "birth_year": 1952,
+          "sex": "F"
+        },
+        "billing_provider_npi": "9449353487",
+        "rendering_provider_npi": "9401640052",
+        "place_of_service": "11",
+        "service_date": "2025-03-01",
+        "submission_date": "2025-03-12",
+        "diagnosis_codes": [
+          "M81.0"
+        ],
+        "prior_auth_number": null,
+        "lines": [
+          {
+            "line": 1,
+            "procedure_code": "82306",
+            "description": "Vitamin D, 25-hydroxy, lab test",
+            "units": 1,
+            "charge": 58.0
+          }
+        ],
+        "total_charge": 58.0,
+        "status": "paid"
+      }
+    ]
+  },
+  "expected": {
+    "root_cause": "duplicate_claim",
+    "carc": "16",
+    "broken_field": "claim_id",
+    "note": "Same patient, date of service and procedure as already-paid claim CLM-9000014.",
+    "difficulty": "hard"
+  }
+}

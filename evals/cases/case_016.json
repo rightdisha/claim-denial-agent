@@ -1,0 +1,58 @@
+{
+  "case_id": "case_016",
+  "payer": "medicare",
+  "input": {
+    "claim": {
+      "claim_id": "CLM-000016",
+      "payer": "medicare",
+      "patient": {
+        "member_id": "SYN-125990",
+        "birth_year": 1940,
+        "sex": "M"
+      },
+      "billing_provider_npi": "9634216073",
+      "rendering_provider_npi": "9375433036",
+      "place_of_service": "22",
+      "service_date": "2025-04-01",
+      "submission_date": "2025-05-02",
+      "diagnosis_codes": [
+        "G43.709"
+      ],
+      "prior_auth_number": null,
+      "lines": [
+        {
+          "line": 1,
+          "procedure_code": "64615",
+          "description": "Chemodenervation for chronic migraine",
+          "units": 1,
+          "charge": 980.0
+        }
+      ],
+      "total_charge": 980.0
+    },
+    "remittance": {
+      "claim_id": "CLM-000016",
+      "payer": "medicare",
+      "status": "denied",
+      "remittance_date": "2025-05-18",
+      "billed_amount": 980.0,
+      "paid_amount": 0.0,
+      "adjustments": [
+        {
+          "group_code": "CO",
+          "carc": "16",
+          "amount": 980.0
+        }
+      ],
+      "remark_codes": []
+    },
+    "claim_history": []
+  },
+  "expected": {
+    "root_cause": "missing_prior_auth",
+    "carc": "16",
+    "broken_field": "prior_auth_number",
+    "note": "Procedure 64615 needs prior authorization, but the claim carries no authorization number.",
+    "difficulty": "hard"
+  }
+}
